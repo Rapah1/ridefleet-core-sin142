@@ -8,7 +8,11 @@ AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 async def create_tables() -> None:
     from app.models.base import Base
-    import app.models.group  # noqa: F401 — registra o modelo no metadata
+
+    # Registra os modelos no metadata
+    import app.models.group  # noqa: F401
+    import app.models.ride_request  # noqa: F401
+
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
